@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Create</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+
+</head>
+
+
+  <body>
+    <!-- This is what displays in Preview -->
+    
+<div style="display: flex; justify-content: center; align-items: center; margin: 0 auto; width: 100%;">
+  
+  <h1>
+    <i>RunSafe</i>
+  </h1> 
+  
+  <img src="assets/runner.png" alt="Runner" width="170" style="margin-left: -53px; display: block;">
+
+</div>
+
+
+ <nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="create.html">Create</a></li>
+    
+  </ul>
+</nav>
+    
+    <div id="map"></div>
+    <!-- buttons for map  -->
+<button id=undoRoute class="funcRoute">Undo</button>
+<button id=redoRoute class="funcRoute">Redo</button>
+<button id=clearRoute class="funcRoute">Clear</button>
+<button id=scoreRoute class="funcRoute">Score</button>
+<!-- buttons for map close -->
+   <div id="routeSummary" class="route-summary">
+  <h3>Your Route</h3>
+  <p>Distance: <span id="routeDistance">—</span></p>
+  <p>Estimated time: <span id="routeTime">—</span></p>
+</div>
+
+<!-- score -->
+    
+<div id="safetyScoreCard" class="safety-score-card">
+  <h2>Safety Score</h2>
+
+  <div class="score-display">
+  <span id="safetyScore">—</span>   
+ <span class="score-out-of">/100</span>
+  </div>
+  <p class="score-disclaimer score-note">Based on mapped OpenStreetMap data.</p>
+  <div class="score-factor">
+    <div class="factor-label">
+      <span>Pedestrian infrastructure</span>
+      <span id="pedestrianValue">—</span>
+    </div>
+    <div class="score-bar">
+      <div id="pedestrianBar" class="score-fill" style="width: 75%"></div>
+    </div>
+  </div>
+
+  <div class="score-factor">
+    <div class="factor-label">
+      <span>Lighting information</span>
+      <span id="lightingValue">—</span>
+    </div>
+    <div class="score-bar">
+      <div id="lightingBar" class="score-fill" style="width: 60%"></div>
+    </div>
+  </div>
+
+  <div class="score-factor">
+    <div class="factor-label">
+      <span>Major-road exposure</span>
+      <span id="roadValue">—</span>
+    </div>
+    <div class="score-bar">
+      <div id="roadBar" class="score-fill" style="width: 20%"></div>
+    </div>
+  </div>
+ 
+<p class="score-disclaimer">
+  OpenStreetMap data may be incomplete or outdated. This score is informational and does not guarantee personal safety.
+</p>
+</div>
+    
+
+<!-- score close -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+<script defer src="map.js"></script>
+<script defer src="osm-data.js"></script>
+  </body>
