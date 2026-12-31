@@ -100,4 +100,26 @@
 <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
 <script defer src="map.js"></script>
 <script defer src="osm-data.js"></script>
-  </body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyD-soDfNSZRW6xIOMU8MSpFSEHBUIQU3xA",
+    authDomain: "runsafe-g419.firebaseapp.com",
+    projectId: "runsafe-g419",
+    storageBucket: "runsafe-g419.firebasestorage.app",
+    messagingSenderId: "324845925620",
+    appId: "1:324845925620:web:504b4f728aa674fb6bdaa1",
+    measurementId: "G-4W8Z8GE066"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>  </body>
